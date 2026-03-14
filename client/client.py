@@ -11,15 +11,24 @@ ENDPOINT = configParser.get("webserver", "endpoint")
 
 def main() -> None:
     username = input("Please enter a Tetrio username:\n")
-    results = getTetrioGameHistory(username)
+    results = getAggregatedUserStats(username)
     print(results)
 
-
+# ————————————————————————————————————————————————————————————————————————————————————
+# getAggregatedUserStats
+# ————————————————————————————————————————————————————————————————————————————————————
 @retry(stop=stop_after_attempt(3), 
         wait=wait_exponential(multiplier=1, min=2, max=30),
         retry=retry_if_exception_type((ConnectionError, Timeout)),
         reraise=True)
-def getTetrioGameHistory(username : str) -> dict:
+def getAggregatedUserStats(username : str) -> dict:
+    
+    """
+    username : a valid Tetrio username
+    
+    Returns data from Tetrio aggregated from all their played games.
+    If the given username is not valid, an error of "no such username" is raised
+    """
 
     try:
 
