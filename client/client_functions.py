@@ -9,15 +9,6 @@ configParser.read("client-config.ini")
 ENDPOINT = configParser.get("webserver", "endpoint")
 
 
-def main() -> None:
-    username = input("Please enter a Tetrio username:\n")
-    results = getAggregatedUserStats(username)
-    print(results)
-    username = input("Please enter a Tetrio rank:\n")
-    results = getRankData(username)
-    print(results)
-
-
 # ————————————————————————————————————————————————————————————————————————————————————
 # getAggregatedUserStats
 # ————————————————————————————————————————————————————————————————————————————————————
@@ -140,6 +131,3 @@ def getUserArchetype(
     except Exception as err:
 
         print("ERROR: " + str(err))
-
-
-main()
