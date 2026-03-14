@@ -89,12 +89,12 @@ def getRankData(rank : str) -> dict:
         retry=retry_if_exception_type((ConnectionError, Timeout)),
         reraise=True)
 def getUserArchetype(
-        relativeAPM : float = 0.0,
-        relativePPS : float = 0.0,
-        relativeVS : float = 0.0,
-        relativeGarbageSent : float = 0.0,
-        relativeGarbageReceived : float = 0.0,
-        relativeWins : float = 0.0
+        relativeAPM : float = 1.0,
+        relativePPS : float = 1.0,
+        relativeVS : float = 1.0,
+        relativeGarbageSent : float = 1.0,
+        relativeGarbageReceived : float = 1.0,
+        relativeWins : float = 1.0
 ) -> tuple[str, float]:
     
     """
