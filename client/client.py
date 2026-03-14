@@ -22,12 +22,12 @@ def main() -> None:
         retry=retry_if_exception_type((ConnectionError, Timeout)),
         reraise=True)
 def getAggregatedUserStats(username : str) -> dict:
-    
+
     """
     username : a valid Tetrio username
     
     Returns data from Tetrio aggregated from all their played games.
-    If the given username is not valid, an error of "no such username" is raised
+    If the given username is not valid, an error of "no such username" is raised.
     """
 
     try:
