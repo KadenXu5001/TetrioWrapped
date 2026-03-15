@@ -14,14 +14,19 @@ if st.sidebar.button("Fetch Player Stats"):
     with st.spinner("Fetching data..."):
         try:
             stats = getAggregatedUserStats(username)
+            #print(stats.get("totalAPM"))
+
+            apm = round(stats.get("totalAPM",0) / 25)
+            pps = round(stats.get("totalPPS",0) / 25)
+            vs = round(stats.get("totalVS",0) / 25)
             st.sidebar.success(f"Loaded: {username}")
             
             # Display Player Summary in Main View
             st.header(f"Player Profile: {username}")
             col1, col2, col3 = st.columns(3)
-            col1.metric("APM", stats.get("apm", 0))
-            col2.metric("PPS", stats.get("pps", 0))
-            col3.metric("VS Score", stats.get("vs", 0))
+            col1.metric("APM", apm)
+            col2.metric("PPS", pps)
+            col3.metric("VS Score", vs)
             
         except Exception as e:
             st.sidebar.error(f"Error: {e}")
