@@ -4,7 +4,7 @@ from client_functions import getAggregatedUserStats, getRankData, getUserArchety
 
 st.set_page_config(page_title="Tetrio Analytics", page_icon="🕹️", layout="wide")
 
-st.title("🕹️ Tetrio Performance Analytics")
+st.title(" Tetrio Performance Analytics")
 st.markdown("Analyze player archetypes and rank distributions using the Tetrio API.")
 
 st.sidebar.header("🔍 Player Search")
@@ -33,7 +33,7 @@ if st.sidebar.button("Fetch Player Stats"):
 
 # --- Main Section: Archetype Calculator ---
 st.divider()
-st.header("🧬 Archetype Calculator")
+st.header(" Archetype Calculator")
 st.info("Adjust the sliders to see which playstyle archetype matches these relative stats.")
 
 c1, c2, c3 = st.columns(3)
@@ -62,7 +62,7 @@ if st.button("Calculate Archetype"):
 
 # --- Footer: Rank Reference ---
 st.divider()
-st.subheader("📊 Rank Reference")
+st.subheader(" Rank Reference")
 rank_to_check = st.selectbox("Select Rank to View Stats", 
                              ["X", "S+", "S", "A+", "A", "B+", "B", "C", "D"])
 
