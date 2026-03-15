@@ -55,7 +55,7 @@ def getAggregatedUserStats(username : str) -> dict:
 def getRankData(rank : str) -> dict:
 
     """
-    rank : The rank (X+, X, S+, S, S-, A+, A, A-, B+, B, B-, C+, C, C-, D+, D)
+    rank : The rank (X+, X, U, SS, S+, S, S-, A+, A, A-, B+, B, B-, C+, C, C-, D+, D)
     
     Returns a tuple containing the name of the archetype most similar to the user and
     the calculated similarity between 0.0 and 1.0.
@@ -120,6 +120,7 @@ def getUserArchetype(
 
         if (response.status_code == 200):
             results = response.json()
+            print(results)
             return (results["archetype"], results["similarity"])
         
         elif (response.status_code == 400):
