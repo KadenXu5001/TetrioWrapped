@@ -1,2 +1,4 @@
 venv/
-Result/
+result/database.sql
+result/client-config.ini
+client/client-config.ini

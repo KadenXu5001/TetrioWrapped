@@ -1,10 +1,9 @@
 import streamlit as st
 from client_functions import getAggregatedUserStats, getRankData, getUserArchetype
 
-st.set_page_config(page_title="Tetrio Analytics", page_icon="🕹️", layout="wide")
+st.set_page_config(page_title="Tetrio Wrapped!", page_icon="", layout="wide")
 
 
-# --- 1. SESSION STATE INITIALIZATION ---
 initial_state = {
     'player_stats': None,
     'user_name': "",
@@ -22,11 +21,10 @@ for key, value in initial_state.items():
     if key not in st.session_state:
         st.session_state[key] = value
 
-st.title("🕹️ Tetrio Performance Analytics")
+st.title(" Tetrio Performance Analytics")
 st.markdown("Analyze player archetypes and compare performance against global rank averages.")
 
-# --- 2. SIDEBAR: FETCHING DATA ---
-st.sidebar.header("🔍 Player Search")
+st.sidebar.header(" Player Search")
 username_input = st.sidebar.text_input("Enter Tetrio Username", placeholder="e.g. osk")
 
 if st.sidebar.button("Fetch Player Stats"):
@@ -54,10 +52,9 @@ if st.sidebar.button("Fetch Player Stats"):
         except Exception as e:
             st.sidebar.error(f"Error fetching player: {e}")
 
-# --- 3. PERSISTENT PLAYER PROFILE ---
 if st.session_state.player_stats:
     p = st.session_state.player_stats
-    st.header(f"👤 Player Profile: {st.session_state.user_name}")
+    st.header(f" Player Profile: {st.session_state.user_name}")
     
     col1, col2, col3 = st.columns(3)
     col1.metric("APM", p["apm"])
@@ -69,9 +66,8 @@ if st.session_state.player_stats:
     col5.metric("Avg Received", p["recv"])
     col6.metric("Win Rate", f"{p['win'] * 100:.1f}%")
 
-# --- 4. RANK COMPARISON & AUTO-POPULATE ---
 st.divider()
-st.subheader("📊 Rank Comparison")
+st.subheader(" Rank Comparison")
 rank_to_check = st.selectbox("Compare your performance against:", 
                              ["X+", "X", "U", "SS", "S+", "S", "S-", "A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D"])
 
@@ -131,9 +127,8 @@ if st.session_state.comparison_result:
                 delta_color="normal" # Green if positive, Red if negative
             )
 
-# --- 5. ARCHETYPE CALCULATOR ---
 st.divider()
-st.header("🧬 Archetype Calculator")
+st.header("Archetype Calculator")
 st.info("Sliders reflect your efficiency ratios (1.0 = Baseline).")
 
 c1, c2, c3 = st.columns(3)

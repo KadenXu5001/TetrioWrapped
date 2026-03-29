@@ -1,11 +1,11 @@
 # cs310-final-project
 
-Serving
+[Demo Video ](https://youtu.be/9OwZWYbhZ1Y)
 
 Collaborators:
 
-- Kaden Xu
-- Xavier Khan
+- Kaden Xu (Frontend App, Database, Lambda Functions, API setup)
+- Xavier Khan (Heurstics, Lambda Functions, Client Functions)
 
 How to install:
 
